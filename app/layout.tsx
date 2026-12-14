@@ -1,0 +1,3 @@
+import type {Metadata} from "next";import "./globals.css";import SiteNav from "@/components/SiteNav";
+export const metadata:Metadata={title:"IRON LEGENDS — The Archive of Strength",description:"An editorial archive of bodybuilding's defining physiques, training methods and eras."};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><SiteNav/><main>{children}</main><footer className="site-footer"><b>IRON LEGENDS</b><span> — THE ARCHIVE OF STRENGTH</span><p>Twenty-one physiques. Six eras. One standard.</p><div className="footer-bottom"><span>© 2026 IRON LEGENDS</span><a href="/about">IMAGE CREDITS & SOURCES ↗</a><a href="#top">BACK TO TOP ↑</a></div></footer></body></html>}
