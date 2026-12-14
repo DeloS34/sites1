@@ -1,38 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { exercises, exerciseBySlug, exerciseById } from "@/data/exercises";
-import { programs } from "@/data/programs";
-import { EQUIPMENT_LABELS } from "@/data/types";
-import { ExerciseDiagram } from "@/components/art/ExerciseDiagram";
-import { ExerciseCard } from "@/components/cards/ExerciseCard";
-import { FavoriteButton } from "@/components/ui/FavoriteButton";
-import { Chip } from "@/components/ui/Badges";
-import { ArrowUpRight, CheckIcon, ExternalIcon } from "@/components/ui/Icons";
-import { Exercise3D } from "@/components/three/Exercise3D";
-import { Tx } from "@/components/i18n/Tx";
 
-type Params = { params: Promise<{ slug: string }> };
-
-export function generateStaticParams() {
-  return exercises.map((exercise) => ({ slug: exercise.slug }));
-}
-
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+export default async function ExercisePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const exercise = exerciseBySlug.get(slug);
-  if (!exercise) return { title: "Exercise not found" };
-  return {
-    title: exercise.name,
-    description: `${exercise.summary} ${exercise.category} · ${EQUIPMENT_LABELS[exercise.equipment]} · ${exercise.level}.`,
-    alternates: { canonical: `/exercises/${exercise.slug}` },
-    openGraph: {
-      title: `${exercise.name} — Iron Legends`,
-      description: exercise.summary,
-      url: `/exercises/${exercise.slug}`,
-      type: "article",
-    },
-  };
+  const title = slug.replace(/-/g, " ");
+  return (
+    <main className="mx-auto max-w-5xl px-6 py-20">
+      <p className="text-sm uppercase tracking-[0.2em] text-muted">Movement library</p>
+      <h1 className="mt-4 text-5xl font-bold capitalize">{title}</h1>
+      <p className="mt-6 max-w-2xl text-lg text-muted">Exercise details are being restored.</p>
+      <Link href="/exercises" className="mt-10 inline-flex underline">Back to exercises</Link>
+    </main>
+  );
 }
-
-exporֻǱ˞
