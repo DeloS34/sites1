@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <section className="page-shell"><div className="page-hero"><span className="eyebrow">404 / NOT FOUND</span><h1>LOST IN THE <em>ARCHIVE.</em></h1><Link href="/legends" className="button button-primary">RETURN TO PROFILES ↗</Link></div></section>}
