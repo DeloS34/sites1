@@ -1,43 +1,52 @@
+"use client";
+
 import type { Athlete } from "@/data/types";
-import { cn } from "@/lib/utils";
 
-const TONE_STOPS = {
-  chalk: ["#f4f1e8", "#cbc7bb", "#77746c", "#3a3935"],
-  chrome: ["#ffffff", "#dedbd1", "#8a877f", "#34332f"],
-  ember: ["#f7f3e9", "#d8c7b0", "#8d6a58", "#3a2a24"],
-  ash: ["#cfcabf", "#96928a", "#5b5953", "#292825"],
-} as const;
+// Portraits are hosted on Wikimedia Commons. Keep the athlete-to-image mapping
+// explicit so a card can never display another athlete's photograph.
+const ATHLETE_PHOTOS: Record<string, string> = {
+  "arnold-schwarzenegger": "https://commons.wikimedia.org/wiki/Special:FilePath/Arnold_Schwarzenegger_1974.jpg",
+  "ronnie-coleman": "https://commons.wikimedia.org/wiki/Special:FilePath/Ronnie_Coleman_Invited_Guest.jpg",
+  "jay-cutler": "https://commons.wikimedia.org/wiki/Special:FilePath/Jay_Cutler_bodybuilder_2008-crop.jpg",
+  "dorian-yates": "https://commons.wikimedia.org/wiki/Special:FilePath/Dorian_yates.png",
+  "frank-zane": "https://commons.wikimedia.org/wiki/Special:FilePath/Frank_Zane_2011_Shankbone.JPG",
+  "chris-bumstead": "https://commons.wikimedia.org/wiki/Special:FilePath/Chris_Bumstead_on_Gymshark.jpg",
+  "mike-mentzer": "https://commons.wikimedia.org/wiki/Special:FilePath/Mike_Mentzer.jpg",
+  "david-laid": "https://commons.wikimedia.org/wiki/Special:FilePath/David_Laid_Gymshark_video_2022_01_%28cropped%29.jpg",
+  "sam-sulek": "https://commons.wikimedia.org/wiki/Special:FilePath/Sam_sulek.jpg",
+  "franco-columbu": "https://commons.wikimedia.org/wiki/Special:FilePath/Franco_Columbu_Sardegna_anni_70.jpg",
+  "serge-nubret": "https://commons.wikimedia.org/wiki/Special:FilePath/Serge_Nubret.jpg",
+  "lou-ferrigno": "https://commons.wikimedia.org/wiki/Special:FilePath/Ferrigno%2C_Lou_%282007%29.jpg",
+  "flex-wheeler": "https://commons.wikimedia.org/wiki/Special:FilePath/Flex_Kenny_Wheeler_interview_for_lifetime_achievement_award_%2852756156088%29_%28cropped%29.jpg",
+  "dexter-jackson": "https://commons.wikimedia.org/wiki/Special:FilePath/Dexter_Jackson_IFBB_2008_Australia_3.jpg",
+  "mike-ohearn": "https://commons.wikimedia.org/wiki/Special:FilePath/Mike_O%27Hearn_%28cropped%29.jpg",
+};
 
-function hash(value: string) {
-  let h = 2166136261;
-  for (let i = 0; i < value.length; i += 1) {
-    h ^= value.charCodeAt(i);
-    h = Math.imul(h, 16777619);
+export function AthleteArtwork({ athlete }: { athlete: Athlete }) {
+  const photo = ATHLETE_PHOTOS[athlete.id];
+
+  if (!photo) {
+    return (
+      <div
+        className="flex h-full w-full items-center justify-center bg-[radial-gradient(ellipse_at_50%_35%,#5a5149_0%,#252321_48%,#101010_100%)]"
+        role="img"
+        aria-label={`Portrait unavailable for ${athlete.name}`}
+      >
+        <span className="font-display text-7xl text-bone/20" aria-hidden="true">
+          {athlete.monogram}
+        </span>
+      </div>
+    );
   }
-  return Math.abs(h);
-}
 
-function Motif({ motif, id }: { motif: Athlete["artwork"]["motif"]; id: string }) {
-  const stroke = `url(#steel-${id})`;
-  switch (motif) {
-    case "halo":
-      return (
-        <g fill="none" stroke={stroke}>
-          <circle cx="320" cy="350" r="250" opacity="0.16" />
-          <circle cx="320" cy="350" r="205" opacity="0.24" strokeDasharray="1 12" />
-          <circle cx="320" cy="350" r="156" opacity="0.4" />
-          <path d="M320 100a250 250 0 0 1 250 250" stroke="#c5322a" strokeWidth="2" opacity="0.75" />
-          <path d="M120 600h400" opacity="0.2" />
-        </g>
-      );
-    case "beams":
-      return (
-        <g fill={stroke} opacity="0.2">
-          {[-160, -80, 0, 80, 160].map((offset, i) => (
-            <path
-              key={offset}
-              d={`M${300 + offset} 0h${18 + (i % 2) * 14}l${180 + i * 20} 720h-${30 + i * 6}Z`}
-              opacity={0.24 - i * 0.025}
-            />
-          ))}
-          <path d="M0 540 640 380v40L0 600¶»§q«^
+  return (
+    <img
+      src={photo}
+      alt={`${athlete.name} â€” bodybuilder portrait`}
+      className="h-full w-full object-cover object-top"
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+    />
+  );
+}
