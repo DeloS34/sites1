@@ -30,4 +30,4 @@ export default function ExercisesPage() {
       >
         <div className="flex flex-wrap gap-2 border-t border-line pt-5">
           {MUSCLE_CATEGORIES.map((category) => {
-            const count = exercises.fi¶»§q«^
+            const count = exercises.fiֻǱ˞
