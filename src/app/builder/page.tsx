@@ -1,36 +1,19 @@
-import type { Metadata } from "next";
-import { PageIntro } from "@/components/layout/PageIntro";
-import { BuilderWizard } from "@/components/builder/BuilderWizard";
-import { decodeProgram } from "@/lib/builder/share";
+import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Program Builder",
-  description:
-    "Build a training week from the Iron Legends exercise library. Choose a goal, schedule, level, and equipment, or start from a legend-inspired approach. Edit, save, share, print, and export a story card.",
-  alternates: { canonical: "/builder" },
-  openGraph: {
-    title: "Program Builder — Iron Legends",
-    description: "Four steps. Forty-eight movements. A week you can edit, save, share, and print.",
-    url: "/builder",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Program Builder — Iron Legends",
-    description: "Four steps. Forty-eight movements. A week you can edit, save, share, and print.",
-  },
+export const metadata = {
+  title: "Program Builder | Iron Legends",
+  description: "Build a training plan inspired by bodybuilding history.",
 };
 
-type SearchParams = { share?: string; load?: string };
-
-export default async function BuilderPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const { share, load } = await searchParams;
-  const initialProgram = share ? decodeProgram(share) : null;
-
+export default function BuilderPage() {
   return (
-    <>
-      <PageIntro
-        index="08"
-        eyebrow="The program builder"
-        title={"BUILD YOUR\nPROGRAM."}
-        description="A four-step constructor that turns the movement library into a structured week. Choose the goal, days, level, and equipmeֻǱ˞
+    <main className="mx-auto max-w-5xl px-6 py-20">
+      <p className="text-sm uppercase tracking-[0.2em] text-muted">Training tools</p>
+      <h1 className="mt-4 text-5xl font-bold">PROGRAM BUILDER</h1>
+      <p className="mt-6 max-w-2xl text-lg text-muted">
+        The program builder is being refreshed. Browse the training archive while this tool is prepared.
+      </p>
+      <Link href="/training" className="mt-10 inline-flex underline">Browse training</Link>
+    </main>
+  );
+}
