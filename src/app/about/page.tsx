@@ -11,7 +11,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About the Archive",
   description:
-    "How Iron Legends researches, labels, and publishes bodybuilding history â€” editorial policy, sources, documentation status, and limitations.",
+    "How Iron Legends researches, labels, and publishes bodybuilding history — editorial policy, sources, documentation status, and limitations.",
   alternates: { canonical: "/about" },
 };
 
@@ -22,8 +22,8 @@ const rules = [
   },
   {
     title: "No invented sets and reps",
-    body: "Where a source does not publish sets, reps, or rest, the row says â€œnot documentedâ€. We would rather show a gap than manufacture precision.",
+    body: "Where a source does not publish sets, reps, or rest, the row says “not documented”. We would rather show a gap than manufacture precision.",
   },
   {
     title: "No unlicensed photography",
-    body: "The archive uses no celebrity photographs. Athlete portraits and exercise diagrams are generated as original procedural artwork. This keeps the project legall¶»§q«^
+    body: "The archive uses no celebrity photographs. Athlete portraits and exercise diagrams are generated as original procedural artwork. This keeps the project legallֻǱ˞
