@@ -1,29 +1,19 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { PageIntro } from "@/components/layout/PageIntro";
-import { ArrowUpRight, ExternalIcon, CheckIcon } from "@/components/ui/Icons";
-import { AuthorLinks } from "@/components/layout/AuthorLinks";
-import { stats } from "@/data";
-import { athletes } from "@/data/athletes";
-import { programs } from "@/data/programs";
-import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About the Archive",
-  description:
-    "How Iron Legends researches, labels, and publishes bodybuilding history — editorial policy, sources, documentation status, and limitations.",
-  alternates: { canonical: "/about" },
+export const metadata = {
+  title: "About | Iron Legends",
+  description: "About the Iron Legends bodybuilding archive.",
 };
 
-const rules = [
-  {
-    title: "Documented, reconstructed, or attributed",
-    body: "Every training program carries a status. Verified means a primary description exists. Reconstructed means the structure is our editorial synthesis. Commonly attributed means the method is associated with the athlete but was never published as a fixed plan.",
-  },
-  {
-    title: "No invented sets and reps",
-    body: "Where a source does not publish sets, reps, or rest, the row says “not documented”. We would rather show a gap than manufacture precision.",
-  },
-  {
-    title: "No unlicensed photography",
-    body: "The archive uses no celebrity photographs. Athlete portraits and exercise diagrams are generated as original procedural artwork. This keeps the project legallֻǱ˞
+export default function AboutPage() {
+  return (
+    <main className="mx-auto max-w-5xl px-6 py-20">
+      <p className="text-sm uppercase tracking-[0.2em] text-muted">Iron Legends</p>
+      <h1 className="mt-4 text-5xl font-bold">ABOUT THE ARCHIVE</h1>
+      <p className="mt-6 max-w-2xl text-lg text-muted">
+        An editorial archive dedicated to bodybuilding athletes, training history, and the physiques that shaped the sport.
+      </p>
+      <Link href="/legends" className="mt-10 inline-flex underline">Explore the legends</Link>
+    </main>
+  );
+}
