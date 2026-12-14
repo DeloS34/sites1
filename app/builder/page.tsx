@@ -1,0 +1,2 @@
+import Builder from "@/components/Builder";
+export default function BuilderPage(){return <section className="page-shell"><div className="page-hero"><span className="eyebrow">05 / PROGRAM BUILDER</span><h1>BUILD YOUR <em>PROGRAM.</em></h1><p>Choose your goal, schedule and movements, then export a starting training plan.</p></div><Builder/></section>}
