@@ -1,0 +1,2 @@
+import LegendsGrid from "@/components/LegendsGrid";
+export default function Legends(){return <section className="page-shell"><div className="page-hero"><span className="eyebrow">01 / THE ARCHIVE · 21 PROFILES</span><h1>THE <em>LEGENDS.</em></h1><p>Champions, outliers and era-defining physiques. Search the archive or filter by era.</p></div><LegendsGrid/></section>}
