@@ -1,0 +1,2 @@
+import {movements} from "@/lib/athletes";
+export default function Exercises(){return <section className="page-shell"><div className="page-hero"><span className="eyebrow">03 / MOVEMENT ENCYCLOPEDIA</span><h1>THE <em>MECHANICS.</em></h1><p>Movement patterns, not gym folklore. A concise reference for resistance-training foundations.</p></div><div className="movement-table">{movements.map((m,i)=><article key={m[0]}><span>{String(i+1).padStart(2,"0")}</span><div><small>{m[1]} · {m[2]}</small><h3>{m[0]}</h3><p>{m[3]}</p></div><b>↗</b></article>)}</div></section>}
