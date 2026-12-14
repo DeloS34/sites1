@@ -1,0 +1,4 @@
+"use client";
+import Link from "next/link";import {usePathname} from "next/navigation";import {useState} from "react";
+const links=[["Archive","/legends"],["Training","/training"],["Movements","/exercises"],["Timeline","/history"],["Builder","/builder"]];
+export default function SiteNav(){const path=usePathname();const [open,setOpen]=useState(false);return <header className="site-header"><Link href="/" className="brand"><span className="brand-mark">IL</span><span>IRON<span className="brand-light"> LEGENDS</span><small>THE ARCHIVE OF STRENGTH</small></span></Link><button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?"CLOSE":"MENU"}</button><nav className={open?"nav-open":""}>{links.map(([label,href])=><Link key={href} href={href} onClick={()=>setOpen(false)} className={path===href?"active":""}>{label}</Link>)}<Link href="/about" className="nav-about" onClick={()=>setOpen(false)}>About ↗</Link></nav></header>}
