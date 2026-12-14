@@ -9,14 +9,14 @@ export const metadata: Metadata = {
     "Build a training week from the Iron Legends exercise library. Choose a goal, schedule, level, and equipment, or start from a legend-inspired approach. Edit, save, share, print, and export a story card.",
   alternates: { canonical: "/builder" },
   openGraph: {
-    title: "Program Builder â€” Iron Legends",
+    title: "Program Builder — Iron Legends",
     description: "Four steps. Forty-eight movements. A week you can edit, save, share, and print.",
     url: "/builder",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Program Builder â€” Iron Legends",
+    title: "Program Builder — Iron Legends",
     description: "Four steps. Forty-eight movements. A week you can edit, save, share, and print.",
   },
 };
@@ -33,4 +33,4 @@ export default async function BuilderPage({ searchParams }: { searchParams: Prom
         index="08"
         eyebrow="The program builder"
         title={"BUILD YOUR\nPROGRAM."}
-        description="A four-step constructor that turns the movement library into a structured week. Choose the goal, days, level, and equipme¶»§q«^
+        description="A four-step constructor that turns the movement library into a structured week. Choose the goal, days, level, and equipmeֻǱ˞
