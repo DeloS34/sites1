@@ -24,10 +24,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!exercise) return { title: "Exercise not found" };
   return {
     title: exercise.name,
-    description: `${exercise.summary} ${exercise.category} · ${EQUIPMENT_LABELS[exercise.equipment]} · ${exercise.level}.`,
+    description: `${exercise.summary} ${exercise.category} Â· ${EQUIPMENT_LABELS[exercise.equipment]} Â· ${exercise.level}.`,
     alternates: { canonical: `/exercises/${exercise.slug}` },
     openGraph: {
-      title: `${exercise.name} — Iron Legends`,
+      title: `${exercise.name} â€” Iron Legends`,
       description: exercise.summary,
       url: `/exercises/${exercise.slug}`,
       type: "article",
@@ -35,4 +35,4 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-expor���q�^
+expor¶»§q«^
