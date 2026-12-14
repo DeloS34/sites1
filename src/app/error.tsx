@@ -30,4 +30,4 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         {error.digest ? (
           <p className="mt-4 text-[0.52rem] uppercase tracking-[0.16em] text-muted">Reference: {error.digest}</p>
         ) : null}
-        <div className="mt-8 flex ¶»§q«^
+        <div className="mt-8 flex Â¶Â»Â§qÂ«^
